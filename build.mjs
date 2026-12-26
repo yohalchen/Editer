@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import {build} from 'esbuild'
 import {bundledLanguages} from 'shiki'
-const dir='build/Editer.app/Contents/Resources/'
+if(!process.env.EDITER_STAGE)throw Error('Run ./build.sh')
+const dir=process.env.EDITER_STAGE+'/Editer.app/Contents/Resources/'
 fs.mkdirSync(dir+'lang',{recursive:true})
 const map=JSON.parse(fs.readFileSync('formats.json'))
 const deps={}

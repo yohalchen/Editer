@@ -8,12 +8,12 @@
 
 ## 安装
 
-需要 macOS 14 或更高版本和 Apple Silicon。下载 Release 中的 `Editer-1.0.1-arm64.zip`，解压后把 Editer 拖入「应用程序」。本版使用本地临时签名，未经 Apple 公证。macOS 可能阻止首次启动。请先核对来源和校验值，或从源码构建。
+需要 macOS 14 或更高版本和 Apple Silicon。下载 Release 中的 `Editer-1.0.2-arm64.zip`，解压后把 Editer 拖入「应用程序」。本版使用 YOHAL Local Code Signing 自签名证书，未使用 Apple Developer ID，未经 Apple 公证。macOS 可能阻止首次启动。请先核对来源和校验值，或从源码构建。
 
 将 ZIP 和同名的 .sha256 文件放在同一目录，在该目录运行以下命令。
 
 ```sh
-shasum -a 256 -c Editer-1.0.1-arm64.zip.sha256
+shasum -a 256 -c Editer-1.0.2-arm64.zip.sha256
 ```
 
 安装不会批量更改系统的默认文件关联。可以在 Finder 中选中文件，通过「显示简介 → 打开方式」选择 Editer。
@@ -36,6 +36,8 @@ shasum -a 256 -c Editer-1.0.1-arm64.zip.sha256
 | 恢复主窗口 | ⌘1 |
 
 ## 构建与测试
+
+官方构建固定使用 `cn.yohal.Editer` 和 `signing.sh` 中指定的证书指纹。签名身份缺失、已安装版本身份不一致或验证失败时会终止构建。仓库不提供私钥。若要自行构建，请在自己的分支为应用选用独立的 Bundle ID、应用名与签名身份，并相应调整 Info.plist、signing.sh 与 build.sh，避免覆盖官方安装。
 
 在 Apple Silicon Mac 上安装 Xcode 命令行工具、Node.js 22 或更新版本和 npm。首次安装依赖需要网络。测试会启动独立的应用窗口，需要图形登录会话。
 
