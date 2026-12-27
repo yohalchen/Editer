@@ -2,7 +2,7 @@
 
 适用于 Apple Silicon Mac 的本地文本、代码与 Markdown 编辑器。用多标签查看源码，写 Markdown 时可以并排预览排版和代码块。编辑和预览无需登录或联网。
 
-[下载 macOS 版](https://github.com/yohalchen/Editer/releases/latest) · [官网](https://yohal.cn/software/editer) · [MIT License](LICENSE)
+[下载 macOS 版](https://github.com/yohalchen/Editer/releases/latest) · [官网](https://yohal.cn/software/editer) · [MITNC-1.0](LICENSE)
 
 ![Editer 的 Markdown 编辑与实时预览](docs/preview.webp)
 
@@ -54,4 +54,4 @@ AppKit 管理窗口、菜单和文件读写。WKWebView 加载本地打包的 Mo
 
 Copyright (c) 2026 YOHAL
 
-项目采用 [MIT License](LICENSE)。第三方组件保留各自的许可，详见 [第三方声明](THIRD_PARTY.md) 和应用菜单中的「第三方许可」。
+项目采用 [MITNC-1.0](LICENSE)。第三方组件保留各自的许可，详见 [第三方声明](THIRD_PARTY.md) 和应用菜单中的「第三方许可」。

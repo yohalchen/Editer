@@ -242,7 +242,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
         case "show":_ = applicationShouldHandleReopen(NSApp,hasVisibleWindows:false)
         case "about":
             let credits = NSMutableAttributedString(string:"")
-            for (title,link) in [("官网","https://yohal.cn/software/editer"),("GitHub","https://github.com/yohalchen/Editer"),("MIT License","https://github.com/yohalchen/Editer/blob/main/LICENSE")] {
+            for (title,link) in [("官网","https://yohal.cn/software/editer"),("GitHub","https://github.com/yohalchen/Editer"),("MITNC-1.0","https://github.com/yohalchen/Editer/blob/main/LICENSE")] {
                 if credits.length > 0 { credits.append(NSAttributedString(string:"  ·  ")) }
                 credits.append(NSAttributedString(string:title,attributes:[.link:URL(string:link)!]))
             }
@@ -251,7 +251,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
             guard let url = Bundle.main.url(forResource:op == "mit" ? "LICENSE":"Notices",withExtension:"txt"),
                   let content = try? String(contentsOf:url,encoding:.utf8) else { warn("无法读取许可文件");return }
             let panel = NSAlert()
-            panel.messageText = op == "mit" ? "Editer · MIT License" : "第三方许可"
+            panel.messageText = op == "mit" ? "Editer · MITNC-1.0" : "第三方许可"
             let scroll = NSScrollView(frame:NSRect(x:0,y:0,width:520,height:320))
             scroll.hasVerticalScroller = true
             let view = NSTextView(frame:scroll.contentView.bounds)
